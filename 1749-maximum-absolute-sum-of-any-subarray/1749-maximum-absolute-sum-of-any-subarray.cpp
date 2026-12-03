@@ -4,15 +4,16 @@ public:
         int n = nums.size();
         int maxval = 0;
         int minval = 0;
-        int currsum = 0;
+        int currmax = 0 , currmin = 0;
         
         for(int i=0; i<n; i++){
-            currsum += nums[i];
+            currmax = max(0 , currmax + nums[i]);
+            maxval = max(maxval , currmax);
 
-            maxval = max(maxval , currsum);
-            minval = min(minval , currsum);
+            currmin = min(0 , currmin + nums[i]);
+            minval = min(minval , currmin);
         }
 
-        return abs(maxval - minval);
+        return max(maxval , abs(minval));
     }
 };
