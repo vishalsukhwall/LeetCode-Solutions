@@ -5,18 +5,15 @@ public:
         vector<int> copy = nums;
 
         while(k--){
-            for(int i=1; i<n; i++){
-                if(nums[i] > nums[i-1]){
+            for(int i=0; i<n; i++){
+                if(i > 0 && nums[i] > nums[i-1]){
                     copy[i] = copy[i] + 1;
                 }
-        }
 
-        for(int i=0; i<n-1; i++){
-            if(nums[i] <= nums[i+1]){
-                copy[i] = copy[i] - 1;
+                if(i < n-1 && nums[i] <= nums[i+1]){
+                    copy[i] = copy[i] - 1;
                 }
             }
-
             nums = copy;
         }
 
