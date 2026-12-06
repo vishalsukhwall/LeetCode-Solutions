@@ -7,7 +7,7 @@ public:
 
         for(int i=0; i<n; i++){
             if(s[i] == '#'){
-                num = 0;
+                continue;
             }
             else if(s[i] >= '0' && s[i] <= '9'){
                 num = s[i] - '0';
@@ -28,8 +28,6 @@ public:
                 temp += s[i];
             }
             else if(s[i] == ' '){
-                // if(!temp.empty()) ans += temp;
-
                 ans += " ";
             }
         }
