@@ -2,10 +2,8 @@ class Solution {
 public:
     string decryptMessage(string s) {
         int n = s.size();
-        stack<char> st;
+        string ans = "" , temp = "";
         int num = 0;
-        string temp= "" , ans = "";
-        int count = 0;
 
         for(int i=0; i<n; i++){
             if(s[i] == '#'){
@@ -17,17 +15,11 @@ public:
                     num = (num * 10) + (s[i+1] - '0');
                     i++;
                 }
-
                 num %= 26;
 
                 for(int j=0; j<temp.size(); j++){
                     char val = temp[j];
                     ans += ((val - 'a' - num + 26) % 26) + 'a';
-                }
-
-                while(count > 0){
-                    ans += ' ';
-                    count--;
                 }
 
                 temp = "";
@@ -39,12 +31,11 @@ public:
                 if(!temp.empty()) ans += temp;
 
                 ans += " ";
-
-                temp = "";
             }
         }
 
         if(!temp.empty()) ans += temp;
+
         return ans;
     }
 };
