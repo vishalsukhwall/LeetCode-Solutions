@@ -28,7 +28,7 @@ public:
                 temp += s[i];
             }
             else if(s[i] == ' '){
-                if(!temp.empty()) ans += temp;
+                // if(!temp.empty()) ans += temp;
 
                 ans += " ";
             }
