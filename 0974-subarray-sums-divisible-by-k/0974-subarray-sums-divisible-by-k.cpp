@@ -2,8 +2,8 @@ class Solution {
 public:
     int subarraysDivByK(vector<int>& nums, int k) {
         int n = nums.size();
-        unordered_map<int , int> mp;
-        mp[0] = 1;
+        vector<int> freq(k , 0);
+        freq[0] = 1;
 
         int sum = 0 , ans = 0;
         for(int i=0; i<n; i++){
@@ -11,11 +11,9 @@ public:
 
             int x = ((sum % k) + k) % k;
 
-            if(mp.count(x) != 0){
-                ans += mp[x];
-            }
+            ans += freq[x];
 
-            mp[x]++;
+           freq[x]++;
         }
 
         return ans;
