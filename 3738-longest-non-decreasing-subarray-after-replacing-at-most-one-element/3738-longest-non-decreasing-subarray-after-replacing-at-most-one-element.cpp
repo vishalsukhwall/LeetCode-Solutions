@@ -1,61 +1,37 @@
 class Solution {
 public:
-    int longestSubarray(vector<int>& temp) {
-        vector<int> nums = temp;
+    int longestSubarray(vector<int>& nums) {
         int n = nums.size();
-        int maxA = 1 , len = 1;
-        int count = 1;
-        int last  = -1;
+        int i = 0 , ans = 1;
+        
+        while(i < n){
+            int j = i;
+            while(j+1 < n && nums[j] <= nums[j+1]){
+                j++;
+            }
+            int len1 = j-i+1;
+            ans = max(ans , min(n , len1+1));
 
-        for(int i=1; i<n; i++){
-            if(nums[i-1] <= nums[i]){
-                len++;
-            }
-            else{
-                if(count == 1){
-                    len++;
-                    nums[i] = nums[i-1];
-                    count--;
-                    last = i;
+            if(j+1 < n){
+                int k = j+1;
+
+                while(k+1 < n && nums[k] <= nums[k+1]){
+                    k++;
                 }
-                else{
-                    maxA = max(maxA , len);
-                    nums[last] = temp[last];
-                    i = last;
-                    len = 1;
-                    count = 1;
+
+                int len2 = k - (j+1) + 1;
+                
+                if(j == i || nums[j-1] <= nums[j+1]){
+                    ans = max(ans , len1 + len2);
+                }
+
+                if(j + 1 == k || nums[j] <= nums[j+2]){
+                    ans = max(ans , len1 + len2);
                 }
             }
-            maxA = max(len , maxA);
+            i = j+1;
         }
 
-        last = -1;
-        len = 1 , count = 1;
-        int maxB = 1;
-
-        vector<int> arr = temp;
-        for(int i=n-2; i>=0; i--){
-            if(arr[i] <= arr[i+1]){
-                len++;
-            }
-            else{
-                if(count == 1){
-                    len++;
-                    arr[i] = arr[i+1];
-                    count--;
-                    last = i;
-                }
-                else{
-                    maxB = max(maxB , len);
-                    arr[last] = temp[last];
-                    i = last;
-                    len = 1;
-                    count = 1;
-                }
-            }
-            maxB = max(len , maxB);
-        }
-
-        return max(maxA , maxB);
+        return ans;
     }
 };
