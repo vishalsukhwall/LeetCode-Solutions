@@ -2,35 +2,20 @@ class Solution {
 public:
     vector<int> nextGreaterElements(vector<int>& nums) {
         int n = nums.size();
-        vector<int> temp;
-
-        for(int val : nums){
-            temp.push_back(val);
-        }
-
-        for(int val : nums){
-            temp.push_back(val);
-        }
-
-        int x = temp.size();
 
         stack<int> s;
         vector<int> ans(n , -1);
 
-        for(int i=x-1; i>=0; i--){
-            while(!s.empty() && s.top() <= temp[i]){
+        for(int i=2*n-1; i>=0; i--){
+            while(!s.empty() && s.top() <= nums[i%n]){
                 s.pop();
             }
 
             if(i < n){
-                if(s.empty()){
-                    ans[i] = -1;
-                }
-                else{
-                    ans[i] = s.top();
-                }
+                ans[i] = s.empty() ? -1 : s.top();
             }
-            s.push(temp[i]);
+
+            s.push(nums[i%n]);
         }
 
         return ans;
