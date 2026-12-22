@@ -1,7 +1,7 @@
 class Solution {
 public:
     int minDeletion(string s, int k) {
-        vector<char> nums(26 , 0);
+        vector<int> nums(26 , 0);
 
         for(auto val : s){
             nums[val - 'a']++;
