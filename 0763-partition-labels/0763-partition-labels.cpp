@@ -8,8 +8,8 @@ public:
             last[s[i] - 'a'] = i;
         }
 
-        vector<int> ans;
         int st = 0 , end = 0;
+        vector<int> ans;
         for(int i=0; i<n; i++){
             end = max(end , last[s[i] - 'a']);
 
