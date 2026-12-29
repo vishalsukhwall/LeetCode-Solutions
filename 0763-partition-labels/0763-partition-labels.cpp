@@ -14,7 +14,7 @@ public:
             end = max(end , last[s[i] - 'a']);
 
             if(i == end){
-                ans.push_back(i - st + 1);
+                ans.push_back(end - st + 1);
                 st = i + 1;
             }
         }
