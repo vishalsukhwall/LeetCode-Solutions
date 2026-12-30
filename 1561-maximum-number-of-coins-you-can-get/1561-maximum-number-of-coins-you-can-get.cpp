@@ -1,14 +1,31 @@
 class Solution {
 public:
     int maxCoins(vector<int>& nums) {
-        sort(nums.begin() , nums.end());
         int n = nums.size();
-        int b = 0;
+        int maxval = 0;
+        int count[10001] = {0};
 
-        for(int i=n-2; i>=n/3; i-=2){
-            b += nums[i];
+        for(int val : nums){
+            count[val]++;
+            maxval = max(maxval , val);
         }
 
-        return b;
+        int piles = 0;
+        int round = n / 3;
+        bool myturn = false;
+
+        for(int i=maxval; i>=1 && round > 0; i--){
+            while(count[i] > 0 && round > 0){
+                if(myturn){
+                    piles += i;
+                    round--;
+                }
+
+                myturn = !myturn;
+                count[i]--;
+            }
+        }
+
+        return piles;
     }
 };
