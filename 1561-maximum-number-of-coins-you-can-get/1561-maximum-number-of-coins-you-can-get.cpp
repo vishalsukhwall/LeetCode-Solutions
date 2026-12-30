@@ -5,10 +5,8 @@ public:
         int n = nums.size();
         int b = 0;
 
-        int i = 0 , j = n-1;
-        while(i <= j){
-            b += nums[j-1];
-            i++ , j -=2;
+        for(int i=n-2; i>=n/3; i-=2){
+            b += nums[i];
         }
 
         return b;
