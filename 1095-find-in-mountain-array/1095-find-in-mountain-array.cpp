@@ -12,25 +12,25 @@ class Solution {
 public:
     int findInMountainArray(int target, MountainArray &nums) {
         int n = nums.length();
+        int val = INT_MAX;
 
-        int maxidx = -1;
-        int start = 0 , ending = n-1;
-        while(start < ending){
-            int mid = start + (ending - start) / 2;
+        int start = 0 , end = n-1;
+        while(start < end){
+            int mid = start + (end - start) / 2;
 
             if(nums.get(mid) < nums.get(mid+1)){
                 start = mid + 1;
             }
             else{
-                ending = mid;
+                end = mid;
             }
         }
-        maxidx = start;
+        int idx = start;
 
-        int st = 0 , end = maxidx;
-        int val = INT_MAX;
+        int st = 0;
+        end = idx;
         while(st <= end){
-            int mid = st + (end - st)/ 2;
+            int mid = st + (end - st) / 2;
 
             if(nums.get(mid) == target){
                 val = min(val , mid);
@@ -44,9 +44,9 @@ public:
             }
         }
 
-        st = maxidx , end = n-1;
+        st = idx , end = n-1;
         while(st <= end){
-            int mid = st + (end - st)/ 2;
+            int mid = st + (end - st) / 2;
 
             if(nums.get(mid) == target){
                 val = min(val , mid);
