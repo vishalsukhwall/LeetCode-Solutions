@@ -13,7 +13,7 @@ public:
     int findInMountainArray(int target, MountainArray &nums) {
         int n = nums.length();
 
-        int maxidx = -1 , maxval = 0;
+        int maxidx = -1;
         int start = 0 , ending = n-1;
         while(start < ending){
             int mid = start + (ending - start) / 2;
