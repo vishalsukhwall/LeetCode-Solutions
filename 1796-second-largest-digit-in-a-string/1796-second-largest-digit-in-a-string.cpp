@@ -1,20 +1,23 @@
 class Solution {
 public:
     int secondHighest(string s) {
-        int first = INT_MIN;
-        int second = INT_MIN;
-        int num;
+        int first = INT_MIN , second = INT_MIN;
+        int n = s.size();
 
-        for(int i=0; i<s.size(); i++){
+        for(int i=0; i<n; i++){
             if(s[i] >= '0' && s[i] <= '9'){
-                num = s[i] - '0';
-                if(first < num){
+                int val = s[i] - '0';
+
+                if(val > first){
                     second = first;
-                    first = num;
+                    first = val;
                 }
-            else if(second < num && num < first){
-                second = num;
+                else if(val > second && val < first){
+                    second = val;
                 }
+            }
+            else{
+                continue;
             }
         }
 
